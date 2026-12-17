@@ -106,7 +106,7 @@ const jsonLd = {
 
     <!-- Main Page Wrapper -->
     <main class="linktree-container fade-in">
-      <header class="page-header">
+      <header>
         <ProfileHeader
           name={profile.name}
           bio={profile.bio}
@@ -156,14 +156,6 @@ const jsonLd = {
     align-items: center;
     z-index: 10;
     padding: 0 0.5rem;
-  }
-
-  .page-header {
-    width: 100%;
-    background: var(--background-hero, linear-gradient(90deg, #1e1e2e, #6b6b7b));
-    border-radius: calc(var(--linkRadius, 16px) * 1.5);
-    padding: 2.5rem 1.5rem 2rem;
-    margin-bottom: 2rem;
   }
 
   .links-wrapper {

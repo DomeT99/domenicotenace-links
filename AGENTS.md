@@ -16,7 +16,7 @@ Single-page Astro "link-in-bio" site. Static output, no client-side framework, n
 - Components (`ProfileHeader`, `SocialLinks`, `LinkButton`) are presentational, take typed `Props` interfaces, and cannot be rendered from data alone — `index.astro` maps JSON to props.
 - `ThemeToggle` is the only stateful component: it flips `data-theme` on `<html>` and persists the choice to `localStorage` (system `prefers-color-scheme` as fallback). Dark-mode token overrides live in `global.css` under `:root[data-theme="dark"]`; a no-FOUC inline script in `index.astro` `<head>` applies the saved theme before first paint.
 - SEO (title, description, canonical, OG, JSON-LD) is hand-written inline in `src/pages/index.astro`. Canonical/OG URL derive from `profile.website`; social profile links feed JSON-LD `sameAs` (github/linkedin/mastodon/youtube are explicitly listed).
-- Design tokens (`--background`, `--background-card`, `--background-hero`, `--accent`, `--text`, `--text-secondary`, `--text-inverse`, `--header`, `--body`, `--linkRadius`, …) live in `src/styles/global.css`; components reference them with fallback values. Change colors/fonts there, not per-component.
+- Design tokens (`--background`, `--background-card`, `--accent`, `--text`, `--text-secondary`, `--border-subtle`, `--header`, `--body`, `--linkRadius`, …) live in `src/styles/global.css`; components reference them with fallback values. Change colors/fonts there, not per-component.
 - Fonts are loaded from Google Fonts in `index.astro` `<head>` (Bricolage Grotesque for headings, Inter for body).
 
 ## Static assets
