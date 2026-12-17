@@ -7,7 +7,7 @@
 <button
   class="theme-toggle"
   type="button"
-  aria-label="Passa al tema scuro"
+  aria-label="Switch to dark theme"
   aria-pressed="false"
 >
   <svg
@@ -99,16 +99,25 @@
     var btn = document.querySelector(".theme-toggle");
     if (!btn) return;
 
+    // Keep these values in sync with the no-FOUC script in index.astro
+    // <head>: is:inline scripts run before bundling and cannot share modules.
+    var THEME_STORAGE_KEY = "theme";
+    var THEME_LIGHT_COLOR = "#f5f4f0";
+    var THEME_DARK_COLOR = "#1e1e2e";
+
     function render(theme) {
       var isDark = theme === "dark";
       btn.setAttribute("aria-pressed", String(isDark));
       btn.setAttribute(
         "aria-label",
-        isDark ? "Passa al tema chiaro" : "Passa al tema scuro"
+        isDark ? "Switch to light theme" : "Switch to dark theme"
       );
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
-        meta.setAttribute("content", isDark ? "#1e1e2e" : "#f5f4f0");
+        meta.setAttribute(
+          "content",
+          isDark ? THEME_DARK_COLOR : THEME_LIGHT_COLOR
+        );
       }
     }
 
@@ -118,7 +127,7 @@
       var next =
         document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
-      localStorage.setItem("theme", next);
+      localStorage.setItem(THEME_STORAGE_KEY, next);
       render(next);
     });
   })();

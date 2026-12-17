@@ -3,6 +3,11 @@
   "bio": "Software Developer focused on Open Source, Astro, and JavaScript. Portfolio, blog, support, and contact links 👾",
   "website": "https://domenicotenace.dev",
   "avatar": "/profile.webp",
+  "seo": {
+    "titleSuffix": "Developer Links",
+    "jobTitle": "Software Developer",
+    "description": "Software Developer focused on Open Source, Astro and JavaScript. Discover my projects, tutorials, and support links."
+  },
   "socials": {
     "github": "https://github.com/DomeT99",
     "linkedin": "https://www.linkedin.com/in/domenico-tenace/",

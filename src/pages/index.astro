@@ -2,54 +2,45 @@
 import "../styles/global.css";
 import profile from "../data/profile.json";
 import links from "../data/links.json";
+import { icons, type IconName } from "../data/icons";
 import ProfileHeader from "../components/ProfileHeader.astro";
 import SocialLinks from "../components/SocialLinks.astro";
 import LinkButton from "../components/LinkButton.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
+import Seo from "../components/Seo.astro";
 
-// Custom SVG icons map matching the string keys in links.json
-const iconMap: Record<string, string> = {
-  coffee: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>`,
-  portfolio: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
-  blog: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
-  projects: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="12" y1="2" x2="12" y2="22"/></svg>`,
-  contact: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
-};
+// links.json is curated by the developer, so an unknown icon key is always a
+// typo: fail the build instead of silently rendering an icon-less button.
+const unknownIcons = links
+  .map((link) => link.icon)
+  .filter((icon) => !(icon in icons));
+if (unknownIcons.length > 0) {
+  throw new Error(
+    `links.json uses unknown icon keys: ${[...new Set(unknownIcons)].join(", ")}`
+  );
+}
 
-const siteUrl = profile.website || "https://domenicotenace.dev";
-const pageTitle = `${profile.name} | Developer Links`;
-const pageDescription = `Software Developer focused on Open Source, Astro and JavaScript. Discover my projects, tutorials, and support links.`;
-const pageKeywords = `Domenico Tenace, Software Developer, Open Source, Astro, JavaScript, developer links, portfolio, blog, contact`;
-const canonicalUrl = new URL("/", siteUrl).href;
-const ogImage = profile.avatar || "/profile.webp";
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  url: siteUrl,
-  image: ogImage,
-  sameAs: [
-    profile.socials.github,
-    profile.socials.linkedin,
-    profile.socials.mastodon,
-    profile.socials.youtube
-  ],
-  jobTitle: "Software Developer",
-  description: profile.bio,
-  mainEntityOfPage: {
-    "@type": "WebPage",
-    "@id": canonicalUrl
-  }
-};
+// Single source for the site origin: `site` in astro.config.mjs.
+const siteUrl = Astro.site ?? new URL(profile.website);
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/svg+xml" href="/profile.webp" />
+    <!-- Must be placed before the no-FOUC script below so that script can
+         update theme-color to the resolved theme before first paint. -->
+    <meta name="theme-color" content="#f5f4f0" />
     <script is:inline>
       (function () {
-        var stored = localStorage.getItem("theme");
+        var THEME_STORAGE_KEY = "theme";
+        var THEME_LIGHT_COLOR = "#f5f4f0";
+        var THEME_DARK_COLOR = "#1e1e2e";
+
+        var stored = localStorage.getItem(THEME_STORAGE_KEY);
         var theme =
           stored ||
           (window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -58,40 +49,15 @@ const jsonLd = {
         document.documentElement.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) {
-          meta.setAttribute("content", theme === "dark" ? "#1e1e2e" : "#f5f4f0");
+          meta.setAttribute(
+            "content",
+            theme === "dark" ? THEME_DARK_COLOR : THEME_LIGHT_COLOR
+          );
         }
       })();
     </script>
-    <link rel="icon" type="image/svg+xml" href="/profile.webp" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f5f4f0" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={canonicalUrl} />
 
-    <!-- SEO Optimization -->
-    <title>{pageTitle}</title>
-    <meta name="description" content={pageDescription} />
-    <meta name="keywords" content={pageKeywords} />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={pageDescription} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content={profile.name} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={`Profile avatar for ${profile.name}`} />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={pageDescription} />
-    <meta name="twitter:image" content={ogImage} />
-
-    <script type="application/ld+json">
-      {JSON.stringify(jsonLd)}
-    </script>
+    <Seo profile={profile} siteUrl={siteUrl} />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -104,7 +70,6 @@ const jsonLd = {
   <body>
     <ThemeToggle />
 
-    <!-- Main Page Wrapper -->
     <main class="linktree-container fade-in">
       <header>
         <ProfileHeader
@@ -121,22 +86,20 @@ const jsonLd = {
         />
       </header>
 
-      <!-- Links Wrapper -->
-      <section class="links-wrapper" id="links-container" aria-labelledby="links-heading"> 
+      <section class="links-wrapper" aria-label="Links">
         {
           links.map((link) => (
             <LinkButton
               title={link.title}
               description={link.description}
               href={link.href}
-              icon={iconMap[link.icon]}
+              icon={icons[link.icon as IconName]}
               highlight={link.highlight}
             />
           ))
         }
       </section>
 
-      <!-- Footer -->
       <footer class="footer-simple">
         <p>© {new Date().getFullYear()} {profile.name}. Powered by <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a></p>
       </footer>
@@ -145,7 +108,6 @@ const jsonLd = {
 </html>
 
 <style>
-  /* Core layout box */
   .linktree-container {
     width: 100%;
     max-width: 580px;
@@ -163,16 +125,6 @@ const jsonLd = {
     animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  .section-title {
-    font-family: var(--header, sans-serif);
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-secondary, #6b6b7b);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    margin: 0 0 1rem;
-  }
-
   .footer-simple {
     margin-top: 3rem;
     margin-bottom: 0.5rem;
@@ -188,18 +140,16 @@ const jsonLd = {
     margin: 0;
   }
 
-  @media (max-width: 520px) {
+  /* Descending breakpoints so the narrowest rule wins the cascade. */
+  @media (max-width: 600px) {
     .footer-simple {
       margin-top: 2rem;
     }
+  }
 
+  @media (max-width: 520px) {
     .linktree-container {
       padding: 0;
-    }
-
-    .section-title {
-      font-size: 0.95rem;
-      margin-bottom: 0.85rem;
     }
   }
 
@@ -221,13 +171,6 @@ const jsonLd = {
     100% {
       opacity: 1;
       transform: translateY(0);
-    }
-  }
-
-  /* Responsive tuning */
-  @media (max-width: 600px) {
-    .footer-simple {
-      margin-top: 2rem;
     }
   }
 </style>

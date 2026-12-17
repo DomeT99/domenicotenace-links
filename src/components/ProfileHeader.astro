@@ -10,7 +10,9 @@ const { name, bio, image } = Astro.props;
 
 <div class="profile-header">
   <div class="avatar-container">
-    <img src={image} alt={name} class="avatar-img" />
+    <!-- Decorative: the <h1> below already announces the name, and the
+         intrinsic size keeps the layout stable while the image loads. -->
+    <img src={image} alt="" width="110" height="110" class="avatar-img" />
   </div>
   <h1 class="profile-name">{name}</h1>
   <p class="profile-bio">{bio}</p>

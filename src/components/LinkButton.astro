@@ -14,12 +14,12 @@ const { href, title, description, icon, highlight = false } = Astro.props;
   href={href}
   target="_blank"
   rel="noopener noreferrer"
-  class={`link-button-card ${highlight ? "highlighted" : ""}`}
+  class:list={["link-button-card", highlight && "highlighted"]}
 >
   <div class="link-content">
     {
       icon && (
-        <div class="link-icon">
+        <div class="link-icon" aria-hidden="true">
           <Fragment set:html={icon} />
         </div>
       )
@@ -39,7 +39,7 @@ const { href, title, description, icon, highlight = false } = Astro.props;
     text-decoration: none;
     background: var(--background-card, #ffffff);
     border: 1px solid var(--border-subtle, rgba(30, 30, 46, 0.08));
-    border-radius: var(--linkRadius, 16px);
+    border-radius: var(--link-radius, 16px);
     padding: 1rem 1.25rem;
     margin-bottom: 0.9rem;
     color: var(--text, #1e1e2e);
@@ -49,8 +49,8 @@ const { href, title, description, icon, highlight = false } = Astro.props;
 
   .link-button-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(250, 137, 45, 0.5);
-    background: rgba(250, 137, 45, 0.04);
+    border-color: rgba(var(--accent-rgb, 250, 137, 45), 0.5);
+    background: rgba(var(--accent-rgb, 250, 137, 45), 0.04);
   }
 
   .link-button-card:active {
@@ -71,7 +71,7 @@ const { href, title, description, icon, highlight = false } = Astro.props;
     width: 40px;
     height: 40px;
     border-radius: 10px;
-    background: rgba(250, 137, 45, 0.1);
+    background: rgba(var(--accent-rgb, 250, 137, 45), 0.1);
     color: var(--accent, #fa892d);
     flex-shrink: 0;
     transition: all 0.25s ease;
@@ -79,7 +79,7 @@ const { href, title, description, icon, highlight = false } = Astro.props;
 
   .link-button-card:hover .link-icon {
     background: var(--accent, #fa892d);
-    color: #1e1e2e;
+    color: var(--accent-contrast, #1e1e2e);
   }
 
   .link-text-container {
@@ -104,13 +104,12 @@ const { href, title, description, icon, highlight = false } = Astro.props;
     margin-top: 0.2rem;
   }
 
-  /* Highlight styling - flat standing border */
   .link-button-card.highlighted {
     border: 1.5px solid var(--accent, #fa892d);
-    background: rgba(250, 137, 45, 0.04);
+    background: rgba(var(--accent-rgb, 250, 137, 45), 0.04);
   }
 
   .link-button-card.highlighted:hover {
-    background: rgba(250, 137, 45, 0.08);
+    background: rgba(var(--accent-rgb, 250, 137, 45), 0.08);
   }
 </style>

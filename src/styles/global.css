@@ -4,6 +4,8 @@
   --background: #f5f4f0; /* sfondo pagina (chiaro) */
   --background-card: #ffffff; /* superficie card link */
   --accent: #fa892d; /* accento */
+  --accent-rgb: 250, 137, 45; /* canali RGB di --accent, per i rgba() dei componenti */
+  --accent-contrast: #1e1e2e; /* testo/icona sopra --accent pieno */
   --text: #1e1e2e; /* testo su chiaro */
   --text-secondary: #6b6b7b; /* testo secondario */
 
@@ -15,7 +17,7 @@
   --body: "Inter", "Segoe UI", sans-serif;
 
   /* Shape */
-  --linkRadius: 16px;
+  --link-radius: 16px;
 }
 
 /* Dark mode — inversione simmetrica della palette */
