@@ -8,8 +8,6 @@ interface Props {
     socials: {
       github: string;
       linkedin: string;
-      mastodon: string;
-      youtube: string;
     };
     seo: {
       titleSuffix: string;
@@ -38,8 +36,6 @@ const jsonLd = {
   sameAs: [
     profile.socials.github,
     profile.socials.linkedin,
-    profile.socials.mastodon,
-    profile.socials.youtube,
   ],
   jobTitle: profile.seo.jobTitle,
   description: profile.bio,
