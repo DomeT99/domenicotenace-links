@@ -1,0 +1,125 @@
+---
+// Theme toggle. Theme state lives on <html data-theme>, applied before first
+// paint by the no-FOUC inline script in index.astro <head>. This component only
+// flips the state and persists the user's choice to localStorage.
+---
+
+<button
+  class="theme-toggle"
+  type="button"
+  aria-label="Passa al tema scuro"
+  aria-pressed="false"
+>
+  <svg
+    class="icon-moon"
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+  </svg>
+  <svg
+    class="icon-sun"
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2"></path>
+    <path d="M12 20v2"></path>
+    <path d="m4.93 4.93 1.41 1.41"></path>
+    <path d="m17.66 17.66 1.41 1.41"></path>
+    <path d="M2 12h2"></path>
+    <path d="M20 12h2"></path>
+    <path d="m6.34 17.66-1.41 1.41"></path>
+    <path d="m19.07 4.93-1.41 1.41"></path>
+  </svg>
+</button>
+
+<style>
+  .theme-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 100;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--background-card, #ffffff);
+    color: var(--text, #1e1e2e);
+    border: 1px solid var(--border-subtle, rgba(30, 30, 46, 0.08));
+    box-shadow: 0 2px 8px rgba(30, 30, 46, 0.12);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--accent, #fa892d);
+    color: var(--accent, #fa892d);
+    transform: translateY(-2px);
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--accent, #fa892d);
+    outline-offset: 2px;
+  }
+
+  .theme-toggle .icon-sun {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .theme-toggle .icon-moon {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .theme-toggle .icon-sun {
+    display: block;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var btn = document.querySelector(".theme-toggle");
+    if (!btn) return;
+
+    function render(theme) {
+      var isDark = theme === "dark";
+      btn.setAttribute("aria-pressed", String(isDark));
+      btn.setAttribute(
+        "aria-label",
+        isDark ? "Passa al tema chiaro" : "Passa al tema scuro"
+      );
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", isDark ? "#1e1e2e" : "#f5f4f0");
+      }
+    }
+
+    render(document.documentElement.dataset.theme || "light");
+
+    btn.addEventListener("click", function () {
+      var next =
+        document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("theme", next);
+      render(next);
+    });
+  })();
+</script>

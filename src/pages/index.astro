@@ -5,6 +5,7 @@ import links from "../data/links.json";
 import ProfileHeader from "../components/ProfileHeader.astro";
 import SocialLinks from "../components/SocialLinks.astro";
 import LinkButton from "../components/LinkButton.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
 
 // Custom SVG icons map matching the string keys in links.json
 const iconMap: Record<string, string> = {
@@ -46,10 +47,25 @@ const jsonLd = {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      (function () {
+        var stored = localStorage.getItem("theme");
+        var theme =
+          stored ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light");
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute("content", theme === "dark" ? "#1e1e2e" : "#f5f4f0");
+        }
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/profile.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#1e1e2e" />
+    <meta name="theme-color" content="#f5f4f0" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalUrl} />
 
@@ -81,12 +97,13 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sofia+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link href="https://fonts.cdnfonts.com/css/sifonn" rel="stylesheet" />
   </head>
   <body>
+    <ThemeToggle />
+
     <!-- Main Page Wrapper -->
     <main class="linktree-container fade-in">
       <header class="page-header">
@@ -141,6 +158,14 @@ const jsonLd = {
     padding: 0 0.5rem;
   }
 
+  .page-header {
+    width: 100%;
+    background: var(--background-hero, linear-gradient(90deg, #1e1e2e, #6b6b7b));
+    border-radius: calc(var(--linkRadius, 16px) * 1.5);
+    padding: 2.5rem 1.5rem 2rem;
+    margin-bottom: 2rem;
+  }
+
   .links-wrapper {
     width: 100%;
     animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -150,7 +175,7 @@ const jsonLd = {
     font-family: var(--header, sans-serif);
     font-size: 1rem;
     font-weight: 600;
-    color: rgba(239, 241, 245, 0.8);
+    color: var(--text-secondary, #6b6b7b);
     text-transform: uppercase;
     letter-spacing: 0.14em;
     margin: 0 0 1rem;
@@ -166,7 +191,7 @@ const jsonLd = {
   .footer-simple p {
     font-family: var(--body, "Inter", sans-serif);
     font-size: 0.75rem;
-    color: rgba(239, 241, 245, 0.4);
+    color: var(--text-secondary, #6b6b7b);
     letter-spacing: 0.5px;
     margin: 0;
   }

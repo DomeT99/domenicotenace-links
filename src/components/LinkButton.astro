@@ -37,21 +37,20 @@ const { href, title, description, icon, highlight = false } = Astro.props;
     display: block;
     width: 100%;
     text-decoration: none;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--background-card, #ffffff);
+    border: 1px solid var(--border-subtle, rgba(30, 30, 46, 0.08));
     border-radius: var(--linkRadius, 16px);
     padding: 1rem 1.25rem;
     margin-bottom: 0.9rem;
-    color: var(--text, #eff1f5);
+    color: var(--text, #1e1e2e);
     transition: all 0.25s ease;
     overflow: hidden;
-    backdrop-filter: blur(10px);
   }
 
   .link-button-card:hover {
     transform: translateY(-2px);
     border-color: rgba(250, 137, 45, 0.5);
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(250, 137, 45, 0.04);
   }
 
   .link-button-card:active {
@@ -73,14 +72,14 @@ const { href, title, description, icon, highlight = false } = Astro.props;
     height: 40px;
     border-radius: 10px;
     background: rgba(250, 137, 45, 0.1);
-    color: var(--button, #fa892d);
+    color: var(--accent, #fa892d);
     flex-shrink: 0;
     transition: all 0.25s ease;
   }
 
   .link-button-card:hover .link-icon {
-    background: var(--button, #fa892d);
-    color: #000000;
+    background: var(--accent, #fa892d);
+    color: #1e1e2e;
   }
 
   .link-text-container {
@@ -101,26 +100,13 @@ const { href, title, description, icon, highlight = false } = Astro.props;
   .link-description {
     font-family: var(--body, "Inter", sans-serif);
     font-size: 0.8rem;
-    color: rgba(239, 241, 245, 0.6);
+    color: var(--text-secondary, #6b6b7b);
     margin-top: 0.2rem;
-  }
-
-  .link-arrow {
-    display: flex;
-    align-items: center;
-    color: rgba(255, 255, 255, 0.3);
-    transition: all 0.25s ease;
-    flex-shrink: 0;
-  }
-
-  .link-button-card:hover .link-arrow {
-    color: var(--button, #fa892d);
-    transform: translateX(4px);
   }
 
   /* Highlight styling - flat standing border */
   .link-button-card.highlighted {
-    border: 1.5px solid var(--button, #fa892d);
+    border: 1.5px solid var(--accent, #fa892d);
     background: rgba(250, 137, 45, 0.04);
   }
 

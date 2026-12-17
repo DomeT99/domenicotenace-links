@@ -1,16 +1,41 @@
 /* Base Custom Properties / Design Tokens */
 :root {
-  --background: #1e1e2e;
-  --background-light: #ffffff;
-  --button: #fa892d;
-  --text: #eff1f5;
-  --text-light: #1e1e2e;
-  --text-link: #fa892d;
-  --text-link-light: #fa892d;
-  --underline: #fa892d;
-  --header: "Sifonn", "Sofia Sans", cursive;
+  /* Palette */
+  --background: #f5f4f0; /* sfondo pagina (chiaro) */
+  --background-card: #ffffff; /* superficie card link */
+  --background-hero: linear-gradient(90deg, #1e1e2e, #6b6b7b); /* base scura */
+  --accent: #fa892d; /* accento */
+  --text: #1e1e2e; /* testo su chiaro */
+  --text-secondary: #6b6b7b; /* testo secondario */
+  --text-inverse: #f5f4f0; /* testo su base scura */
+
+  /* Superfici/bordi tenui (si invertono col tema) */
+  --text-inverse-secondary: rgba(245, 244, 240, 0.8); /* testo attenuato su base scura */
+  --surface-inverse: rgba(255, 255, 255, 0.05); /* riempimento tenue su base scura */
+  --border-inverse: rgba(255, 255, 255, 0.1); /* bordo tenue su base scura */
+  --border-subtle: rgba(30, 30, 46, 0.08); /* bordo tenue su superficie chiara */
+
+  /* Fonts */
+  --header: "Bricolage Grotesque", "Inter", sans-serif;
   --body: "Inter", "Segoe UI", sans-serif;
+
+  /* Shape */
   --linkRadius: 16px;
+}
+
+/* Dark mode — inversione simmetrica della palette */
+:root[data-theme="dark"] {
+  --background: linear-gradient(90deg, #1e1e2e, #6b6b7b);
+  --background-card: rgba(255, 255, 255, 0.06);
+  --background-hero: #f5f4f0;
+  --text: #f5f4f0;
+  --text-secondary: rgba(245, 244, 240, 0.72);
+  --text-inverse: #1e1e2e;
+
+  --text-inverse-secondary: rgba(30, 30, 46, 0.7);
+  --surface-inverse: rgba(30, 30, 46, 0.06);
+  --border-inverse: rgba(30, 30, 46, 0.1);
+  --border-subtle: rgba(245, 244, 240, 0.12);
 }
 
 /* Reset and Layout Centering */
@@ -33,7 +58,7 @@ body {
   position: relative;
   min-height: 100vh;
   overflow-x: hidden;
-  background-color: var(--background);
+  background: var(--background);
   color: var(--text);
   display: flex;
   flex-direction: column;

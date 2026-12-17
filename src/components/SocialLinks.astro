@@ -125,15 +125,15 @@ const { github, linkedin, mastodon, youtube } = Astro.props;
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--text, #eff1f5);
+    background: var(--surface-inverse, rgba(255, 255, 255, 0.05));
+    color: var(--text-inverse, #f5f4f0);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-inverse, rgba(255, 255, 255, 0.08));
   }
 
   .social-icon:hover {
-    background: rgba(250, 137, 45, 0.15);
-    color: var(--button, #fa892d);
+    background: rgba(250, 137, 45, 0.2);
+    color: var(--accent, #fa892d);
     transform: translateY(-3px);
     border-color: rgba(250, 137, 45, 0.4);
   }
