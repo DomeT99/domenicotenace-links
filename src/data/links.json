@@ -4,14 +4,14 @@
     "description": "Support my open-source tools and tutorials",
     "href": "https://buymeacoffee.com/domenicotenace",
     "icon": "coffee",
-    "highlight": true
+    "highlight": false
   },
   {
     "title": "Personal Website",
     "description": "Explore my developer portfolio and projects",
     "href": "https://domenicotenace.dev",
     "icon": "portfolio",
-    "highlight": false
+    "highlight": true
   },
   {
     "title": "My Blog",

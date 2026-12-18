@@ -5,6 +5,7 @@ import links from "../data/links.json";
 import { icons, type IconName } from "../data/icons";
 import ProfileHeader from "../components/ProfileHeader.astro";
 import Hero from "../components/Hero.astro";
+import FeaturedCard from "../components/FeaturedCard.astro";
 import LinkButton from "../components/LinkButton.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import CopyButton from "../components/CopyButton.astro";
@@ -42,6 +43,11 @@ const categoryByIcon: Record<IconName, string> = {
 };
 
 const firstName = profile.name.trim().split(/\s+/)[0];
+
+// The link flagged `highlight` is promoted to a gradient "featured" card above
+// the list; the rest render as regular link cards.
+const featuredLink = links.find((link) => link.highlight);
+const regularLinks = links.filter((link) => !link.highlight);
 ---
 
 <html lang="en">
@@ -108,9 +114,20 @@ const firstName = profile.name.trim().split(/\s+/)[0];
         bio={profile.bio}
       />
 
+      {
+        featuredLink && (
+          <FeaturedCard
+            href={featuredLink.href}
+            title={featuredLink.title}
+            description={featuredLink.description}
+            kicker={categoryByIcon[featuredLink.icon as IconName]}
+          />
+        )
+      }
+
       <section class="links-list" aria-label="Links">
         {
-          links.map((link) => (
+          regularLinks.map((link) => (
             <LinkButton
               title={link.title}
               description={link.description}
@@ -150,6 +167,7 @@ const firstName = profile.name.trim().split(/\s+/)[0];
   }
 
   .links-list {
+    margin-top: 16px;
     display: grid;
     gap: 10px;
   }
