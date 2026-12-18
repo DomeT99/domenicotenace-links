@@ -122,7 +122,12 @@
       var next =
         document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
-      localStorage.setItem(THEME_STORAGE_KEY, next);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch (e) {
+        // Storage blocked (private browsing, strict cookie policies): the
+        // theme still applies for this page view, it just won't persist.
+      }
       render(next);
     });
   })();

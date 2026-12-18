@@ -1,19 +1,19 @@
 /* Base Custom Properties / Design Tokens */
 :root {
-  /* Palette (chiaro) */
-  --background: #f5f4f0; /* sfondo pagina */
-  --background-card: rgba(255, 255, 255, 0.85); /* superficie card link */
-  --surface-hover: #ffffff; /* superficie card al passaggio */
-  --btn-bg: rgba(255, 255, 255, 0.85); /* sfondo pulsanti topbar */
-  --arrow-bg: #f5f4f0; /* sfondo freccia card link */
-  --gradient: linear-gradient(90deg, #1e1e2e 0%, #6b6b7b 100%); /* avatar/featured */
-  --accent: #fa892d; /* accento */
-  --accent-rgb: 250, 137, 45; /* canali RGB di --accent, per i rgba() dei componenti */
-  --accent-contrast: #1e1e2e; /* testo/icona sopra --accent pieno */
-  --text: #1e1e2e; /* testo su chiaro */
-  --text-secondary: #6b6b7b; /* testo secondario */
+  /* Palette (light) */
+  --background: #f5f4f0; /* page background */
+  --background-card: rgba(255, 255, 255, 0.85); /* link card surface */
+  --surface-hover: #ffffff; /* link card surface on hover */
+  --btn-bg: rgba(255, 255, 255, 0.85); /* topbar buttons background */
+  --arrow-bg: #f5f4f0; /* link card arrow background */
+  --gradient: linear-gradient(90deg, #1e1e2e 0%, #6b6b7b 100%); /* avatar / featured card */
+  --accent: #fa892d; /* accent */
+  --accent-rgb: 250, 137, 45; /* RGB channels of --accent, for component rgba() */
+  --accent-contrast: #1e1e2e; /* text/icon on solid --accent */
+  --text: #1e1e2e; /* text on light */
+  --text-secondary: #6b6b7b; /* secondary text */
 
-  /* Bordi tenui (si invertono col tema) */
+  /* Subtle borders (they invert with the theme) */
   --border-subtle: rgba(30, 30, 46, 0.11);
 
   /* Fonts */
@@ -25,7 +25,7 @@
   --btn-radius: 12px;
 }
 
-/* Dark mode — inversione simmetrica della palette (sfondo solido, come mockup) */
+/* Dark mode — symmetric inversion of the palette (solid background) */
 :root[data-theme="dark"] {
   --background: #1e1e2e;
   --background-card: #27273b;
@@ -52,7 +52,7 @@ body {
 }
 
 body {
-  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--background);
   color: var(--text);
   font-family: var(--body);

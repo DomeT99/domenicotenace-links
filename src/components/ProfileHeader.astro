@@ -30,7 +30,7 @@ const { name, avatar, handle } = Astro.props;
     height: 56px;
     border-radius: 999px;
     object-fit: cover;
-    border: 2px solid rgba(250, 137, 45, 0.85);
+    border: 2px solid rgba(var(--accent-rgb, 250, 137, 45), 0.85);
     transform: rotate(-2deg);
     transition: transform 0.2s ease;
     flex-shrink: 0;

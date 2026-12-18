@@ -26,6 +26,7 @@ const title = `${profile.name} | ${profile.seo.titleSuffix}`;
 const { description } = profile.seo;
 // Social crawlers require an absolute URL for og:image.
 const ogImage = new URL(profile.avatar, siteUrl).href;
+const imageAlt = `Profile avatar for ${profile.name}`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -56,13 +57,14 @@ const jsonLd = {
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:site_name" content={profile.name} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:image:alt" content={`Profile avatar for ${profile.name}`} />
+<meta property="og:image:alt" content={imageAlt} />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
 <link rel="canonical" href={canonicalUrl} />
 <!-- Astro renders <script> content as raw text, so JSON-LD must be injected

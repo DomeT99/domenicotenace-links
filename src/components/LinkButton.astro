@@ -7,9 +7,17 @@ interface Props {
 }
 
 const { href, title, description, category } = Astro.props;
+// A mailto: link opens the mail client in the current tab; target="_blank"
+// would spawn an empty tab in some browsers.
+const isMailto = href.startsWith("mailto:");
 ---
 
-<a href={href} target="_blank" rel="noopener noreferrer" class="link-card">
+<a
+  href={href}
+  target={isMailto ? undefined : "_blank"}
+  rel={isMailto ? undefined : "noopener noreferrer"}
+  class="link-card"
+>
   <div class="link-copy">
     <div class="link-head">
       <span class="link-title">{title}</span>
@@ -38,7 +46,7 @@ const { href, title, description, category } = Astro.props;
 
   .link-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(250, 137, 45, 0.7);
+    border-color: rgba(var(--accent-rgb, 250, 137, 45), 0.7);
     background: var(--surface-hover, #ffffff);
   }
 

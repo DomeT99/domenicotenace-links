@@ -39,15 +39,26 @@ const { url } = Astro.props;
 </style>
 
 <script>
+  const LABEL_COPY = "Copy link";
+  const LABEL_COPIED = "Copied!";
+  const LABEL_FAILED = "Copy failed";
+  const FEEDBACK_RESET_MS = 1800;
+
   const button = document.querySelector<HTMLButtonElement>(".copy-btn");
-  if (button) {
-    button.addEventListener("click", () => {
-      const url = button.dataset.url ?? "";
-      navigator.clipboard?.writeText(url);
-      button.textContent = "Copied!";
-      setTimeout(() => {
-        button.textContent = "Copy link";
-      }, 1800);
-    });
-  }
+
+  button?.addEventListener("click", async () => {
+    try {
+      // navigator.clipboard is undefined outside secure contexts, and
+      // writeText rejects when permission is denied: either way the user
+      // gets honest feedback instead of a false "Copied!".
+      if (!navigator.clipboard) throw new Error("Clipboard API unavailable");
+      await navigator.clipboard.writeText(button.dataset.url ?? "");
+      button.textContent = LABEL_COPIED;
+    } catch {
+      button.textContent = LABEL_FAILED;
+    }
+    setTimeout(() => {
+      button.textContent = LABEL_COPY;
+    }, FEEDBACK_RESET_MS);
+  });
 </script>

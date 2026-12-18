@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import profile from "../data/profile.json";
 import links from "../data/links.json";
-import { icons, type IconName } from "../data/icons";
+import { iconNames, type IconName } from "../data/icons";
 import ProfileHeader from "../components/ProfileHeader.astro";
 import Hero from "../components/Hero.astro";
 import FeaturedCard from "../components/FeaturedCard.astro";
@@ -11,11 +11,18 @@ import ThemeToggle from "../components/ThemeToggle.astro";
 import CopyButton from "../components/CopyButton.astro";
 import Seo from "../components/Seo.astro";
 
+// Type guard: the single string → IconName narrowing point, shared by the
+// build-time validation and categoryOf below so no casts leak into templates.
+function isKnownIcon(icon: string): icon is IconName {
+  return iconNames.some((name) => name === icon);
+}
+
 // links.json is curated by the developer, so an unknown icon key is always a
-// typo: fail the build instead of silently rendering an icon-less button.
+// typo: fail the build instead of silently rendering a category-less card.
+// All unknown keys are reported at once.
 const unknownIcons = links
   .map((link) => link.icon)
-  .filter((icon) => !(icon in icons));
+  .filter((icon) => !isKnownIcon(icon));
 if (unknownIcons.length > 0) {
   throw new Error(
     `links.json uses unknown icon keys: ${[...new Set(unknownIcons)].join(", ")}`
@@ -36,17 +43,33 @@ const categoryByIcon: Record<IconName, string> = {
   coffee: "Support",
   portfolio: "Portfolio",
   blog: "Articles",
-  projects: "Projects",
   github: "Open Source",
   linkedin: "Professional",
   contact: "Contact",
 };
 
+// Self-validating lookup for the templates: an unknown key throws instead of
+// rendering a card without its category label.
+function categoryOf(icon: string): string {
+  if (!isKnownIcon(icon)) {
+    throw new Error(`links.json uses unknown icon key: "${icon}"`);
+  }
+  return categoryByIcon[icon];
+}
+
 const firstName = profile.name.trim().split(/\s+/)[0];
 
 // The link flagged `highlight` is promoted to a gradient "featured" card above
-// the list; the rest render as regular link cards.
-const featuredLink = links.find((link) => link.highlight);
+// the list; the rest render as regular link cards. Only the first highlight
+// would be promoted while the filter below drops every highlighted link, so
+// more than one highlight would silently lose a link: fail the build instead.
+const featuredLinks = links.filter((link) => link.highlight);
+if (featuredLinks.length > 1) {
+  throw new Error(
+    `links.json must have at most one highlighted link, found ${featuredLinks.length}`
+  );
+}
+const featuredLink = featuredLinks[0];
 const regularLinks = links.filter((link) => !link.highlight);
 ---
 
@@ -56,7 +79,7 @@ const regularLinks = links.filter((link) => !link.highlight);
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <meta name="robots" content="index, follow" />
-    <link rel="icon" type="image/svg+xml" href="/profile.webp" />
+    <link rel="icon" type="image/webp" href="/profile.webp" />
     <!-- Must be placed before the no-FOUC script below so that script can
          update theme-color to the resolved theme before first paint. -->
     <meta name="theme-color" content="#f5f4f0" />
@@ -66,7 +89,13 @@ const regularLinks = links.filter((link) => !link.highlight);
         var THEME_LIGHT_COLOR = "#f5f4f0";
         var THEME_DARK_COLOR = "#1e1e2e";
 
-        var stored = localStorage.getItem(THEME_STORAGE_KEY);
+        var stored = null;
+        try {
+          stored = localStorage.getItem(THEME_STORAGE_KEY);
+        } catch (e) {
+          // Storage access can throw when blocked (private browsing, strict
+          // cookie policies): fall through to the system preference.
+        }
         var theme =
           stored ||
           (window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -120,7 +149,7 @@ const regularLinks = links.filter((link) => !link.highlight);
             href={featuredLink.href}
             title={featuredLink.title}
             description={featuredLink.description}
-            kicker={categoryByIcon[featuredLink.icon as IconName]}
+            kicker={categoryOf(featuredLink.icon)}
           />
         )
       }
@@ -132,14 +161,14 @@ const regularLinks = links.filter((link) => !link.highlight);
               title={link.title}
               description={link.description}
               href={link.href}
-              category={categoryByIcon[link.icon as IconName]}
+              category={categoryOf(link.icon)}
             />
           ))
         }
       </section>
 
       <footer class="footer">
-        <span class="footer-credit">© {new Date().getFullYear()} {profile.name}. &nbsp;Powered by <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a></span>
+        <span>© {new Date().getFullYear()} {profile.name}. &nbsp;Powered by <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a></span>
       </footer>
     </main>
   </body>
@@ -181,6 +210,13 @@ const regularLinks = links.filter((link) => !link.highlight);
     gap: 12px;
     font-size: 0.75rem;
     color: var(--text-secondary, #6b6b7b);
+  }
+
+  /* The global anchor reset removes underlines; restore one so the footer
+     link stays distinguishable from plain text (WCAG 1.4.1). */
+  .footer a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   @media (max-width: 600px) {
