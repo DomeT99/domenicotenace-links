@@ -4,9 +4,10 @@ import profile from "../data/profile.json";
 import links from "../data/links.json";
 import { icons, type IconName } from "../data/icons";
 import ProfileHeader from "../components/ProfileHeader.astro";
-import SocialLinks from "../components/SocialLinks.astro";
+import Hero from "../components/Hero.astro";
 import LinkButton from "../components/LinkButton.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
+import CopyButton from "../components/CopyButton.astro";
 import Seo from "../components/Seo.astro";
 
 // links.json is curated by the developer, so an unknown icon key is always a
@@ -22,6 +23,25 @@ if (unknownIcons.length > 0) {
 
 // Single source for the site origin: `site` in astro.config.mjs.
 const siteUrl = Astro.site ?? new URL(profile.website);
+// Human-facing handle (hostname only) shown under the name in the topbar.
+const handle = new URL("/", siteUrl).hostname;
+// Absolute URL (no trailing slash) copied by the "Copy link" button.
+const copyUrl = new URL("/", siteUrl).origin;
+
+// Icon key → display category for the link cards. Lives here (not in icons.ts
+// or links.json) because it maps a visual icon key to presentation copy, and
+// only the page composes data → component props.
+const categoryByIcon: Record<IconName, string> = {
+  coffee: "Support",
+  portfolio: "Portfolio",
+  blog: "Articles",
+  projects: "Projects",
+  github: "Open Source",
+  linkedin: "Professional",
+  contact: "Contact",
+};
+
+const firstName = profile.name.trim().split(/\s+/)[0];
 ---
 
 <html lang="en">
@@ -68,107 +88,86 @@ const siteUrl = Astro.site ?? new URL(profile.website);
     />
   </head>
   <body>
-    <ThemeToggle />
-
-    <main class="linktree-container fade-in">
-      <header>
+    <main class="container">
+      <header class="topbar">
         <ProfileHeader
           name={profile.name}
-          bio={profile.bio}
-          image={profile.avatar}
+          avatar={profile.avatar}
+          handle={handle}
         />
 
-        <SocialLinks
-          github={profile.socials.github}
-          linkedin={profile.socials.linkedin}
-        />
+        <div class="actions">
+          <ThemeToggle />
+          <CopyButton url={copyUrl} />
+        </div>
       </header>
 
-      <section class="links-wrapper" aria-label="Links">
+      <Hero
+        role={profile.seo.jobTitle}
+        title={`Hi, I'm ${firstName}`}
+        bio={profile.bio}
+      />
+
+      <section class="links-list" aria-label="Links">
         {
           links.map((link) => (
             <LinkButton
               title={link.title}
               description={link.description}
               href={link.href}
-              icon={icons[link.icon as IconName]}
-              highlight={link.highlight}
+              category={categoryByIcon[link.icon as IconName]}
             />
           ))
         }
       </section>
 
-      <footer class="footer-simple">
-        <p>© {new Date().getFullYear()} {profile.name}. Powered by <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a></p>
+      <footer class="footer">
+        <span class="footer-credit">© {new Date().getFullYear()} {profile.name}. &nbsp;Powered by <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a></span>
       </footer>
     </main>
   </body>
 </html>
 
 <style>
-  .linktree-container {
-    width: 100%;
-    max-width: 580px;
+  .container {
+    max-width: 740px;
     margin: 0 auto;
+    padding: 44px 24px;
+  }
+
+  .topbar {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    z-index: 10;
-    padding: 0 0.5rem;
+    justify-content: space-between;
+    gap: 12px;
   }
 
-  .links-wrapper {
-    width: 100%;
-    animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
   }
 
-  .footer-simple {
-    margin-top: 3rem;
-    margin-bottom: 0.5rem;
-    text-align: center;
-    width: 100%;
+  .links-list {
+    display: grid;
+    gap: 10px;
   }
 
-  .footer-simple p {
-    font-family: var(--body, "Inter", sans-serif);
+  .footer {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     font-size: 0.75rem;
     color: var(--text-secondary, #6b6b7b);
-    letter-spacing: 0.5px;
-    margin: 0;
   }
 
-  /* Descending breakpoints so the narrowest rule wins the cascade. */
   @media (max-width: 600px) {
-    .footer-simple {
-      margin-top: 2rem;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .linktree-container {
-      padding: 0;
-    }
-  }
-
-  @media (max-width: 430px) {
-    .footer-simple {
-      margin-top: 1.75rem;
-    }
-
-    .linktree-container {
-      max-width: 100%;
-    }
-  }
-
-  @keyframes slide-up {
-    0% {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
+    .container {
+      padding: 28px 18px;
     }
   }
 </style>

@@ -3,113 +3,88 @@ interface Props {
   href: string;
   title: string;
   description?: string;
-  icon?: string;
-  highlight?: boolean;
+  category?: string;
 }
 
-const { href, title, description, icon, highlight = false } = Astro.props;
+const { href, title, description, category } = Astro.props;
 ---
 
-<a
-  href={href}
-  target="_blank"
-  rel="noopener noreferrer"
-  class:list={["link-button-card", highlight && "highlighted"]}
->
-  <div class="link-content">
-    {
-      icon && (
-        <div class="link-icon" aria-hidden="true">
-          <Fragment set:html={icon} />
-        </div>
-      )
-    }
-    <div class="link-text-container">
+<a href={href} target="_blank" rel="noopener noreferrer" class="link-card">
+  <div class="link-copy">
+    <div class="link-head">
       <span class="link-title">{title}</span>
-      {description && <span class="link-description">{description}</span>}
+      {category && <span class="link-cat">· {category}</span>}
     </div>
+    {description && <p class="link-sub">{description}</p>}
   </div>
+  <span class="link-arrow" aria-hidden="true">↗</span>
 </a>
 
 <style>
-  .link-button-card {
-    position: relative;
-    display: block;
-    width: 100%;
-    text-decoration: none;
+  .link-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     background: var(--background-card, #ffffff);
-    border: 1px solid var(--border-subtle, rgba(30, 30, 46, 0.08));
+    border: 1px solid var(--border-subtle, rgba(30, 30, 46, 0.11));
     border-radius: var(--link-radius, 16px);
-    padding: 1rem 1.25rem;
-    margin-bottom: 0.9rem;
-    color: var(--text, #1e1e2e);
-    transition: all 0.25s ease;
-    overflow: hidden;
+    padding: 14px 16px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, border-color 0.15s ease,
+      background-color 0.15s ease;
   }
 
-  .link-button-card:hover {
+  .link-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(var(--accent-rgb, 250, 137, 45), 0.5);
-    background: rgba(var(--accent-rgb, 250, 137, 45), 0.04);
+    border-color: rgba(250, 137, 45, 0.7);
+    background: var(--surface-hover, #ffffff);
   }
 
-  .link-button-card:active {
-    transform: translateY(0) scale(0.99);
+  .link-copy {
+    min-width: 0;
   }
 
-  .link-content {
+  .link-head {
     display: flex;
-    align-items: center;
-    gap: 1rem;
-    width: 100%;
-  }
-
-  .link-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: rgba(var(--accent-rgb, 250, 137, 45), 0.1);
-    color: var(--accent, #fa892d);
-    flex-shrink: 0;
-    transition: all 0.25s ease;
-  }
-
-  .link-button-card:hover .link-icon {
-    background: var(--accent, #fa892d);
-    color: var(--accent-contrast, #1e1e2e);
-  }
-
-  .link-text-container {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    flex-grow: 1;
-    text-align: left;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
   }
 
   .link-title {
     font-family: var(--header, sans-serif);
-    font-size: 1.05rem;
+    font-size: 0.92rem;
     font-weight: 600;
-    letter-spacing: 0.3px;
   }
 
-  .link-description {
-    font-family: var(--body, "Inter", sans-serif);
-    font-size: 0.8rem;
+  .link-cat {
+    font-size: 0.75rem;
     color: var(--text-secondary, #6b6b7b);
-    margin-top: 0.2rem;
   }
 
-  .link-button-card.highlighted {
-    border: 1.5px solid var(--accent, #fa892d);
-    background: rgba(var(--accent-rgb, 250, 137, 45), 0.04);
+  .link-sub {
+    font-size: 0.75rem;
+    color: var(--text-secondary, #6b6b7b);
+    margin: 3px 0 0;
   }
 
-  .link-button-card.highlighted:hover {
-    background: rgba(var(--accent-rgb, 250, 137, 45), 0.08);
+  .link-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--btn-radius, 12px);
+    background: var(--arrow-bg, #f5f4f0);
+    color: var(--text-secondary, #6b6b7b);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .link-card:hover .link-arrow {
+    background: var(--accent, #fa892d);
+    color: var(--accent-contrast, #1e1e2e);
   }
 </style>

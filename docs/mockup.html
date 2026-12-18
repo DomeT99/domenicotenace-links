@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Domenico Tenace — links.domenicotenace.dev</title>
+  <meta name="description" content="Costruisco applicazioni web con TypeScript, Astro e .NET. Scrivo guide tecniche e curo progetti community-driven nel mio laboratorio aperto." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gradient: linear-gradient(90deg, #1E1E2E 0%, #6B6B7B 100%);
+      --accent: #FA892D;
+      --bg: #F5F4F0;
+      --surface: rgba(255, 255, 255, 0.85);
+      --surface-hover: #ffffff;
+      --btn-bg: rgba(255, 255, 255, 0.85);
+      --ink: #1E1E2E;
+      --muted: #6B6B7B;
+      --border: rgba(30, 30, 46, 0.11);
+      --arrow-bg: #F5F4F0;
+    }
+    html.dark {
+      --bg: #1E1E2E;
+      --surface: #27273B;
+      --surface-hover: #2E2E45;
+      --btn-bg: #27273B;
+      --ink: #F5F4F0;
+      --muted: rgba(245, 244, 240, 0.72);
+      --border: rgba(245, 244, 240, 0.13);
+      --arrow-bg: #1E1E2E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 740px; margin: 0 auto; padding: 44px 24px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .identity { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .avatar {
+      width: 56px; height: 56px; border-radius: 999px; object-fit: cover;
+      border: 2px solid rgba(250, 137, 45, 0.85); transform: rotate(-2deg);
+      transition: transform 0.2s ease; flex-shrink: 0; background: var(--gradient);
+    }
+    .avatar:hover { transform: rotate(0deg); }
+    .identity-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1rem; font-weight: 700; }
+    .identity-handle { font-size: 0.75rem; color: var(--muted); }
+    .actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .icon-btn, .copy-btn {
+      border: 1px solid var(--border); background: var(--btn-bg); color: var(--ink);
+      border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 0.75rem;
+      font-weight: 500; transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .icon-btn { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; }
+    .copy-btn { padding: 8px 14px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .icon-btn:hover, .copy-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .hero { padding: 30px 0 26px; }
+    .role { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+    html.dark .role { color: var(--accent); }
+    h1 {
+      font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.65rem, 4vw, 2.15rem);
+      line-height: 1.12; letter-spacing: -0.02em; margin-top: 8px; text-wrap: balance;
+    }
+    .bio { margin-top: 12px; max-width: 58ch; font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+    .featured {
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: center;
+      background: var(--gradient); color: #F5F4F0; border-radius: 24px; padding: 20px;
+      text-decoration: none; transition: transform 0.15s ease;
+    }
+    html.dark .featured { box-shadow: inset 0 0 0 1px rgba(245, 244, 240, 0.15); }
+    .featured:hover { transform: translateY(-2px); }
+    .featured-kicker { font-size: 0.75rem; font-weight: 500; color: var(--accent); }
+    .featured-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.25rem; font-weight: 700; margin-top: 6px; }
+    .featured-desc { font-size: 0.78rem; line-height: 1.5; color: rgba(245, 244, 240, 0.85); margin-top: 8px; }
+    .featured-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; color: var(--accent); margin-top: 14px; }
+    .featured-media {
+      border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.16);
+      transform: rotate(1deg); transition: transform 0.25s ease; background: #1E1E2E;
+    }
+    .featured:hover .featured-media { transform: rotate(0deg); }
+    .featured-media img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .cta-primary {
+      margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      background: var(--accent); color: #1E1E2E; border-radius: 16px; padding: 16px 20px;
+      text-decoration: none; transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .cta-primary:hover { transform: translateY(-2px); filter: brightness(0.96); }
+    .cta-copy { min-width: 0; }
+    .cta-kicker { font-size: 0.75rem; font-weight: 500; color: rgba(30, 30, 46, 0.78); }
+    .cta-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1rem; font-weight: 700; margin-top: 2px; }
+    .cta-sub { font-size: 0.78rem; color: rgba(30, 30, 46, 0.82); margin-top: 2px; }
+    .cta-arrow {
+      width: 36px; height: 36px; border-radius: 12px; background: #1E1E2E; color: #F5F4F0;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.95rem;
+    }
+    .links-list { margin-top: 24px; display: grid; gap: 10px; }
+    .link-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 16px; text-decoration: none; color: inherit;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .link-card:hover { transform: translateY(-2px); border-color: rgba(250, 137, 45, 0.7); background: var(--surface-hover); }
+    .link-copy { min-width: 0; }
+    .link-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+    .link-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 0.92rem; font-weight: 600; }
+    .link-cat { font-size: 0.75rem; color: var(--muted); }
+    .link-sub { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+    .link-arrow {
+      width: 32px; height: 32px; border-radius: 12px; background: var(--arrow-bg); color: var(--muted);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .link-card:hover .link-arrow { background: var(--accent); color: #1E1E2E; }
+    footer {
+      margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; font-size: 0.75rem; color: var(--muted);
+    }
+    .socials { display: flex; flex-wrap: wrap; gap: 16px; }
+    .socials a {
+      color: var(--ink); font-weight: 500; text-decoration: underline;
+      text-decoration-color: rgba(107, 107, 123, 0.35); text-underline-offset: 4px;
+    }
+    .socials a:hover { text-decoration-color: var(--accent); }
+    @media (max-width: 600px) {
+      .container { padding: 28px 18px; }
+      .featured { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="identity">
+        <img class="avatar" src="https://ais-dev-ev3fiieajeqkp4b6mml3bx-419836467905.europe-west2.run.app/src/assets/images/developer_avatar_1797608394970.jpg" alt="Domenico Tenace" />
+        <div>
+          <p class="identity-name">Domenico Tenace</p>
+          <p class="identity-handle">links.domenicotenace.dev</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambia tema">☀️</button>
+        <button id="copy-profile" class="copy-btn" type="button">Copia link</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="role">Software Developer · Open Source Advocate · Italia</p>
+      <h1>Ciao, sono Domenico — costruisco progetti aperti e condivido quello che imparo.</h1>
+      <p class="bio">Costruisco applicazioni web con TypeScript, Astro e .NET. Scrivo guide tecniche e curo progetti community-driven nel mio laboratorio aperto.</p>
+    </section>
+
+    <a class="featured" href="https://github.com/DomeT99" target="_blank" rel="noopener noreferrer">
+      <div>
+        <p class="featured-kicker">Il mio laboratorio · Open Source</p>
+        <h2 class="featured-title">Domenico Tenace Open Labs</h2>
+        <p class="featured-desc">Laboratorio digitale open source: template, web app e strumenti gratuiti per sviluppatori.</p>
+        <span class="featured-link">Dai un’occhiata ↗</span>
+      </div>
+      <div class="featured-media">
+        <img src="https://ais-dev-ev3fiieajeqkp4b6mml3bx-419836467905.europe-west2.run.app/src/assets/images/openlabs_cover_1797608396504.jpg" alt="Domenico Tenace Open Labs" />
+      </div>
+    </a>
+
+      <a class="cta-primary" href="https://domenicotenace.dev" target="_blank" rel="noopener noreferrer">
+        <div class="cta-copy">
+          <p class="cta-kicker">Partiamo da qui · Newsletter</p>
+          <p class="cta-title">Iscriviti alla Newsletter</p>
+          <p class="cta-sub">Note mensili su Open Source, architettura frontend e nuovi rilasci</p>
+        </div>
+        <span class="cta-arrow" aria-hidden="true">↗</span>
+      </a>
+
+    <section class="links-list" aria-label="Collegamenti">
+      <a class="link-card" href="https://domenicotenace.dev" target="_blank" rel="noopener noreferrer">
+        <div class="link-copy">
+          <div class="link-head">
+            <span class="link-title">Sito Personale &amp; Portfolio</span>
+            <span class="link-cat">· Portfolio</span>
+          </div>
+          <p class="link-sub">Progetti, stack tecnologico e percorso professionale su domenicotenace.dev</p>
+        </div>
+        <span class="link-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-card" href="https://domenicotenace.dev/blog" target="_blank" rel="noopener noreferrer">
+        <div class="link-copy">
+          <div class="link-head">
+            <span class="link-title">Blog &amp; Articoli Tecnici</span>
+            <span class="link-cat">· Articoli</span>
+          </div>
+          <p class="link-sub">Approfondimenti su JavaScript, Astro, C# e sviluppo web moderno</p>
+        </div>
+        <span class="link-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-card" href="https://github.com/DomeT99" target="_blank" rel="noopener noreferrer">
+        <div class="link-copy">
+          <div class="link-head">
+            <span class="link-title">Open Labs su GitHub</span>
+            <span class="link-cat">· Open Source</span>
+          </div>
+          <p class="link-sub">Repository, template pronti all’uso e contributi open source (@DomeT99)</p>
+        </div>
+        <span class="link-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-card" href="https://dev.to" target="_blank" rel="noopener noreferrer">
+        <div class="link-copy">
+          <div class="link-head">
+            <span class="link-title">Guide su DEV Community</span>
+            <span class="link-cat">· Articoli</span>
+          </div>
+          <p class="link-sub">Tutorial pratici in inglese e italiano letti dalla community internazionale</p>
+        </div>
+        <span class="link-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-card" href="https://buymeacoffee.com" target="_blank" rel="noopener noreferrer">
+        <div class="link-copy">
+          <div class="link-head">
+            <span class="link-title">Supporta il mio lavoro</span>
+            <span class="link-cat">· Supporto</span>
+          </div>
+          <p class="link-sub">Offri un caffè per sostenere strumenti e risorse open source gratuite</p>
+        </div>
+        <span class="link-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-card" href="mailto:domenicotenace99@gmail.com" target="_blank" rel="noopener noreferrer">
+        <div class="link-copy">
+          <div class="link-head">
+            <span class="link-title">Contattami per collaborazioni</span>
+            <span class="link-cat">· Contatto</span>
+          </div>
+          <p class="link-sub">Consulenze tecniche, talk, mentorship o nuove idee di prodotto</p>
+        </div>
+        <span class="link-arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <footer>
+      <div class="socials">
+        <a href="https://github.com/DomeT99" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://dev.to" target="_blank" rel="noopener noreferrer">DEV</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://mastodon.uno" target="_blank" rel="noopener noreferrer">Mastodon</a>
+        <a href="mailto:domenicotenace99@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
+      </div>
+      <span>Fatto con cura · Domenico Tenace</span>
+    </footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    themeBtn.addEventListener('click', () => {
+      const dark = root.classList.toggle('dark');
+      themeBtn.textContent = dark ? '☀️' : '🌙';
+    });
+    const copyBtn = document.getElementById('copy-profile');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText('https://links.domenicotenace.dev');
+      copyBtn.textContent = 'Copiato!';
+      setTimeout(() => (copyBtn.textContent = 'Copia link'), 1800);
+    });
+  </script>
+</body>
+</html>

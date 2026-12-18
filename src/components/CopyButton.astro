@@ -1,0 +1,53 @@
+---
+interface Props {
+  /** Absolute URL copied to the clipboard (site origin). */
+  url: string;
+}
+
+const { url } = Astro.props;
+---
+
+<button class="copy-btn" type="button" data-url={url}>Copy link</button>
+
+<style>
+  .copy-btn {
+    border: 1px solid var(--border-subtle, rgba(30, 30, 46, 0.11));
+    background: var(--btn-bg, #ffffff);
+    color: var(--text, #1e1e2e);
+    border-radius: var(--btn-radius, 12px);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 8px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .copy-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent, #fa892d);
+  }
+
+  .copy-btn:focus-visible {
+    outline: 2px solid var(--accent, #fa892d);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(".copy-btn");
+  if (button) {
+    button.addEventListener("click", () => {
+      const url = button.dataset.url ?? "";
+      navigator.clipboard?.writeText(url);
+      button.textContent = "Copied!";
+      setTimeout(() => {
+        button.textContent = "Copy link";
+      }, 1800);
+    });
+  }
+</script>
